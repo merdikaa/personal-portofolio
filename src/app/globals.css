@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* Two colours, one typeface. Clearing the default palette means no other
+   colour can slip in through a utility class. */
+@theme {
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+
+  --font-*: initial;
+  --font-sans: var(--font-archivo), "Arial Black", Arial, sans-serif;
+
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.25rem, 0.95rem + 1vw, 1.75rem);
+  --text-lead--line-height: 1.4;
+  --text-title: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+  --text-title--line-height: 1.2;
+  --text-display: clamp(2.125rem, 0.9rem + 5.2vw, 5.75rem);
+  --text-display--line-height: 1;
+
+  --spacing-gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --spacing-section: clamp(4.5rem, 10vw, 9rem);
+}
+
+@layer base {
+  html {
+    background: #fff;
+    color: #000;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: #000;
+    color: #fff;
+  }
+
+  .on-black ::selection {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* Wide, heavy setting for headings. */
+@utility display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Outlined letters: the "wireframe" state of a heading. The fill is painted
+   over the inner half of the stroke, which hides the overlapping contours a
+   variable font has inside its glyphs. */
+@utility outlined {
+  color: var(--outlined-fill, #000);
+  -webkit-text-stroke: 0.045em var(--outlined-line, #fff);
+  paint-order: stroke fill;
+}
+
+/* White content that inverts to black wherever the page behind it is white. */
+@utility inverts {
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/* Left and right halves of a split stage. --split is where the line sits. */
+@utility clip-wireframe {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+@utility clip-finished {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
