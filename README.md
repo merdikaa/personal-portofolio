@@ -1,97 +1,49 @@
-# personal-portofolio
-A personal website showcasing profile, skills, and web development projects.
+# Galang Merdika – Personal Portfolio
 
-## Galang Merdika – Personal Portfolio
+Situs portofolio multi-halaman bertema hitam putih, dibangun dengan **TypeScript**, **React**, **Next.js**, **Tailwind CSS**, dan **Three.js**.
 
-Di sini saya menampilkan beberapa proyek front-end yang saya buat menggunakan **HTML5**, **CSS3**, **JavaScript**, dan **Bootstrap 5**.  
-Setiap proyek dirancang untuk menunjukkan kemampuan saya dalam membangun website yang **interaktif**, **modern**, dan **responsif**.
+Idenya satu garis yang bisa digeser: di kiri tampil _wireframe_, di kanan tampil hasil jadinya. Garis yang sama dipakai di hero 3D dan di gambar setiap proyek.
 
----
+## Halaman
 
-## 👨‍💻 Tentang Saya
+| URL                   | Isi                                                                          |
+| --------------------- | ---------------------------------------------------------------------------- |
+| `/`                   | Hero 3D, daftar proyek, ajakan kontak                                        |
+| `/work`               | Semua proyek dengan perbandingan wireframe dan hasil jadi                    |
+| `/work/move-it`       | Studi kasus Move It                                                          |
+| `/work/chess-academy` | Studi kasus Chess Academy                                                    |
+| `/work/drum-bass`     | Studi kasus Drum Bass, lengkap dengan drum yang bisa dimainkan di halamannya |
+| `/about`              | Profil, pengalaman kerja, prinsip kerja, dan tabel tools per proyek          |
+| `/contact`            | Email, LinkedIn, dan GitHub                                                  |
 
-Saya adalah seorang **Front-End Developer** yang fokus pada pengembangan web menggunakan teknologi modern seperti:
+## Menjalankan
 
-- HTML5, CSS3, JavaScript (Vanilla)
-- Framework Bootstrap 5
-- Responsive Web Design
-- Clean UI/UX Principles
+Butuh Node.js 20.9 atau lebih baru.
 
-Saya juga sedang memperdalam JavaScript, TypeScript, React, dan tailwind.
-untuk meningkatkan kemampuan saya di bidang front-end dan web interaktif.
+```bash
+npm install
+npm run dev        # mode pengembangan di http://localhost:3000
+npm run lint       # cek kualitas kode
+npm run typecheck  # cek tipe TypeScript
+npm run build      # build produksi
+npm start          # jalankan hasil build
+```
 
----
+## Mengubah isi
 
-## 🚀 Daftar Proyek
+| Yang diubah                     | File                               |
+| ------------------------------- | ---------------------------------- |
+| Nama, email, tautan sosial      | `src/data/site.ts`                 |
+| Proyek dan studi kasus          | `src/data/projects.ts`             |
+| Pengalaman kerja                | `src/data/experience.ts`           |
+| Tabel tools                     | `src/data/skills.ts`               |
+| Warna, font, dan ukuran teks    | `src/app/globals.css`              |
+| Objek 3D (kardus, pion, drum)   | `src/three/models.ts`              |
 
-### 🚚 1. Move It – Company Website
+Demo ketiga proyek disimpan di `public/demos`, jadi ikut ter-deploy bersama situs ini. Gambar dan wireframe-nya ada di `public/projects`.
 
-**Deskripsi:**  
-Landing page perusahaan jasa pindahan (_moving service_) dengan desain profesional dan user-friendly.  
-Proyek ini menampilkan berbagai section seperti hero, fitur, dan footer, menggunakan kombinasi **Bootstrap 5** dan **custom CSS**.
+## Deploy ke Vercel
 
-**🔧 Teknologi:**  
-`HTML5`, `CSS3`, `Bootstrap 5`, `JavaScript (optional)`
+Repositori ini terhubung ke Vercel: setiap perubahan di branch `chess-page` langsung tayang di https://merdika.vercel.app, dan setiap pull request mendapat link preview sendiri. `vercel.json` memberi tahu Vercel bahwa ini proyek Next.js.
 
-**✨ Fitur:**
-
-- Desain modern dan responsif
-- Tombol CTA “Get a Quote” dan “Highlight Us”
-- Efek smooth scroll antar section
-- Footer dengan tautan tambahan
-
-📂 [Lihat Proyek Move It](https://github.com/merdikaa/move-page)
-
----
-
-### ♟️ 2. Chess Academy – Landing Page
-
-**Deskripsi:**  
-Landing page bertema catur yang menampilkan pesan motivatif _“Your Path to Becoming a Chess Grandmaster Starts Here.”_  
-Proyek ini dibangun menggunakan **Bootstrap 5**, dengan desain elegan dan latar papan catur yang memberikan nuansa profesional.
-
-**🔧 Teknologi:**  
-`HTML5`, `CSS3`, `Bootstrap 5`
-
-**✨ Fitur:**
-
-- Hero section dengan background catur dan overlay gelap
-- Tombol _Sign in with Apple/Google_
-- Layout responsif dengan Bootstrap grid
-- Tipografi modern dan clean
-
-📂 [Lihat Proyek Chess Academy](https://github.com/merdikaa/chess-page)
-
----
-
-### 🥁 3. Drum Bass – Virtual Drum With Keyboard
-
-**Deskripsi:**  
-Aplikasi interaktif berbasis web di mana pengguna dapat memainkan berbagai suara drum menggunakan tombol keyboard.  
-Dibangun dengan **HTML, CSS, dan JavaScript murni**, proyek ini melatih kemampuan event handling dan manipulasi DOM.
-
-**🔧 Teknologi:**  
-`HTML5`, `CSS3`, `JavaScript (Vanilla)`
-
-**✨ Fitur:**
-
-- Interaksi keyboard (`W`, `A`, `S`, `D`, `J`, `K`, `L`)
-- Animasi efek visual saat tombol ditekan
-- Suara drum real-time
-- Desain responsif dan clean
-
-📂 [Lihat Proyek Drum Berbasis Web](https://github.com/merdikaa/drum-page)
-
----
-
-## 🧰 Teknologi Utama
-
-| Teknologi        | Fungsi                                |
-| ---------------- | ------------------------------------- |
-| **HTML5**        | Struktur dan konten utama             |
-| **CSS3**         | Styling, warna, dan tata letak        |
-| **Bootstrap 5**  | Framework UI responsif                |
-| **JavaScript**   | Interaksi dan logika dinamis          |
-| **Git & GitHub** | Version control dan hosting portfolio |
-
----
+Kalau domainnya bukan `https://merdika.vercel.app`, isi environment variable `NEXT_PUBLIC_SITE_URL` dengan domain baru supaya sitemap dan preview media sosial memakai alamat yang benar.
